@@ -27,8 +27,6 @@ MathJax = {
 <div class="topnav">
   <a class="active" href="index.html">Home</a>
   <a href="projects.html">Projects</a>
-  <a href="classes.html">Classes</a>
-  <a href="metric_page.html">MathSearch</a>
 </div>
 
 <div class = "split left">
@@ -65,6 +63,32 @@ MathJax = {
   on this page. Click the home button on the top menu to return to this intro page.
   As always, let me know if something seems incorrect or if there is anything I can improve. Thank you once again! With that, here is my latest blogpost:
 </p>
+</div>
+<div class = "post" id = "HolonomicConstraints">
+<h2>Holonomic Constraints, Manifolds, and Implicit Function Theorem</h2>
+<p>
+Recently, I have been reading the textbook "Modern Robotics", and found an interesting application of implicit and inverse function theorems. The configuration space
+of a robotic system, which we will denote as $\mathcal{C}$ is a manifold that represents all the possible positions the robot and its parts can be in. 
+</p>
+
+<p>Holonomic constraints are ones that act only on the "position coordinates" (in mechanics, these are called generalized coordinates, but mathematically they are
+  coordinate charts, which map an open set on the manifold to an open set in some euclidean space). So, in reality, we are dealing with a map $F: \mathcal{C} \xrightarrow{}
+  \mathbb{R}^m$, but we shall treat the constraints as maps $F: \mathbb{R}^n \xrightarrow{} \mathbb{R}^m$ where $m \leqslant n$ and:
+  \begin{equation*}
+  \exists k \in \mathbb{R}^m: F(c) = k
+  \end{equation*}
+  such that $c \in \mathbb{R}^n$ (or technically $c \in \mathcal{C}$).
+</p>
+<p>Under certain conditions, given by the implicit function theorem, the level set $F^{-1}(k)$ form a submanifold of $\mathcal{C}$ or $\mathbb{R}^n$ with dimension $n-m$.
+  A useful example of holonomic constraints are loop closure equations. A robot that makes a closed polygonal shape with the ground is called a closed loop. Using vector
+  addition, we can obtain constraints on joint angles where $k = 0$, which define the configuration space. Thus, $m$ of the angles can be locally represented as functions of
+  the other $n-m$ angles around some point in the level set.
+</p>
+<p>Another interesting finding was the fact that inverse function theorem can be proved given implicit function theorem (the usual proof goes the other direction).
+  For more details and the mathematical proofs, you can take a look at the "Robotics" notes. As usual, please let me know if there is anything wrong or anything I can improve!
+</p>
+<p><b>Note:</b> This blogpost is quite short right now, I will try to improve it at a later time.</p>
+
 </div>
 <div class = "post" id = "RS_Criteria">
 <h2>Two Riemann-Stieltjes Integrability Criteria</h2>
@@ -331,6 +355,7 @@ Classes ✅
 
 <!-- MathSearch ❌ (currently down; will bring back up after updating content)</p> -->
 <h2>Post Links</h2>
+<a href="#" onclick="showPost('HolonomicConstraints')">Holonomic Constraints</a>
 <a href="#" onclick="showPost('RS_Criteria')">Two Riemann-Stieltjes Criteria</a>
 <a href="#" onclick="showPost('Kelley vs Willard Subnets')">Kelley vs Willard Subnets</a>
 <a href="#" onclick="showPost('Diffeq')">ODE Notes</a>
@@ -365,7 +390,7 @@ function showPostReload(id) {
     document.getElementById(id).classList.add("active");
 }
 
-showPostReload("RS_Criteria");
+showPostReload("HolonomicConstraints");
 </script>
 
 </body>
